@@ -417,7 +417,10 @@ export declare class Money {
 
 ### Creating a new release
 
-1. Enforce all commits to the master branch to be formatted according to the
-   [Angular Commit Message Format](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#-commit-message-format)
-2. When merged to master, it will automatically be released with
-   [semantic-release](https://github.com/semantic-release/semantic-release)
+1. Bump the version in `package.json` in a pull request:
+   `make bump-version` (patch, default), `make bump-version BUMP=minor` or
+   `make bump-version BUMP=major`.
+2. When merged to master, the release workflow runs `make release`. If the tag
+   `v<version>` does not exist yet, it publishes the package to npm and creates
+   the GitHub release and tag. Pushes to master without a version bump do not
+   release anything.
