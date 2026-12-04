@@ -14,31 +14,24 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write
-      packages: write
-      issues: write
-      pull-requests: write
-      id-token: write
+      contents: write # create tag and GitHub release
+      id-token: write # npm trusted publishing (OIDC) and provenance
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          persist-credentials: false
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version: "lts/*"
           cache: yarn
-          registry-url: "https://registry.npmjs.org/"
-          scope: "@dintero"
-      - name: yarn install, build and test
-        run: |
-          yarn install --ignore-scripts
-          yarn run test
+      - name: yarn install, lint and test
+        run: make lint test
       - name: Verify the integrity of provenance attestations and registry signatures for installed dependencies
         run: npm audit signatures
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: yarn run semantic-release
+        run: make release
