@@ -33,7 +33,7 @@
         "currency-codes": "^2.1.0"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.9",
+        "@biomejs/biome": "2.6.10",
         "@types/node": "24.19.4",
         "tsx": "4.23.15",
         "typescript": "7.0.2"
