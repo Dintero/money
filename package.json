@@ -36,6 +36,6 @@
         "@biomejs/biome": "2.6.9",
         "@types/node": "24.19.4",
         "tsx": "4.23.15",
-        "typescript": "7.0.2"
+        "typescript": "7.1.2"
     }
 }
