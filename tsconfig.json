@@ -17,5 +17,5 @@
         "rootDir": "src",
         "target": "es2022"
     },
-    "include": ["src", "typings"]
+    "include": ["src"]
 }

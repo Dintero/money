@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { Money } from "..";
+import { Money } from "../src/index.ts";
 
 describe("money", () => {
     test("should handle 0.1 + 0.2 = 0.3", () => {
