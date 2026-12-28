@@ -9,12 +9,12 @@
         "dist"
     ],
     "scripts": {
-        "test": "node --import tsx --test",
+        "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-isolation=none \"test/**/*.test.ts\"",
         "clean": "rm -rf dist",
-        "check": "yarn -s run lint && yarn -s run test",
-        "build": "yarn -s run clean && yarn -s run check && tsc -p tsconfig.build.json",
+        "build": "pnpm -s run clean && tsc",
         "lint": "biome check",
-        "prepublishOnly": "yarn -s run lint --write && yarn -s run build"
+        "typecheck": "tsc -p test",
+        "prepublishOnly": "pnpm -s run lint --write && pnpm -s run test && pnpm -s run build"
     },
     "private": false,
     "repository": {
@@ -27,6 +27,7 @@
     },
     "author": "Magnus Tovslid",
     "license": "MIT",
+    "packageManager": "pnpm@12.24.0+sha512.5f90f50a48aa40f01dc43bd3acb528922fd899d3b909015fdb23af73bb31c578f29ceb29be9a4d6f0146adb34206aac332796043cc5024b815ef76288cbac767",
     "dependencies": {
         "@types/big.js": "7.0.0",
         "big.js": "^7.0.1",
@@ -35,7 +36,6 @@
     "devDependencies": {
         "@biomejs/biome": "2.6.11",
         "@types/node": "24.19.4",
-        "tsx": "4.23.15",
         "typescript": "7.1.2"
     }
 }

@@ -1,6 +1,6 @@
 MODULE := $(shell jq -r .name package.json)
 TARGETS := $(shell jq '.scripts | keys | @tsv' -r package.json)
-YARN ?= yarn -s
+PNPM ?= pnpm -s
 NPM_PUBLISH_FLAGS ?= --access public
 
 .DEFAULT_GOAL := help
@@ -14,8 +14,9 @@ help: ## Show this help
 		| awk 'BEGIN {FS = ":.*## "} {printf "  %-20s %s\n", $$1, $$2}'
 	@$(foreach t,$(TARGETS),printf "  %-20s %s\n" "$(t)" "Run package.json script '$(t)'";)
 
-node_modules: yarn.lock package.json
-	$(YARN) install --frozen-lockfile --ignore-scripts
+node_modules: pnpm-lock.yaml pnpm-workspace.yaml package.json
+	corepack enable pnpm 2>/dev/null || command -v pnpm >/dev/null
+	$(PNPM) install --frozen-lockfile
 	touch node_modules
 
 .PHONY: dependencies
@@ -23,7 +24,7 @@ dependencies: node_modules ## Install dependencies
 
 .PHONY: $(TARGETS)
 $(TARGETS): node_modules
-	$(YARN) run $@ $(ARGS)
+	$(PNPM) run $@ $(ARGS)
 
 # Release the version in package.json unless tag v<version> already exists:
 RELEASE_VERSION = $(shell jq -r .version package.json)
