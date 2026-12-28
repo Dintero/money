@@ -13,7 +13,7 @@
         "skipLibCheck": true,
         "sourceMap": true,
         "strict": true,
-        "types": ["node"],
+        "types": [],
         "rootDir": "src",
         "target": "es2022"
     },

@@ -5,7 +5,8 @@
         "allowImportingTsExtensions": true,
         "erasableSyntaxOnly": true,
         "noEmit": true,
-        "rootDir": ".."
+        "rootDir": "..",
+        "types": ["node"]
     },
     "include": [".", "../src"]
 }
