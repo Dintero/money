@@ -620,6 +620,14 @@ describe("money", () => {
         assert.equal(result, "2.50");
     });
 
+    test("should not double-round vat when includesVat is true", () => {
+        const gross = Money.of(10, "NOK", { tags: { includesVat: true } });
+        const net = gross.removeVat(15);
+        const vat = gross.getVat(15);
+        assert.equal(vat.toString(), "1.30");
+        assert.equal(net.add(vat).toString(), "10.00");
+    });
+
     test("should test complex performance", () => {
         const N = 10000;
 
