@@ -627,12 +627,14 @@ export class Money {
     };
 
     getVat = (vatPercentage: Factor, includesVat?: boolean): Money => {
-        const withoutVat =
-            (includesVat ?? this.getTag("includesVat", false))
-                ? this.removeVat(vatPercentage)
-                : this;
-        return withoutVat
-            .multiply(percentToRate(vatPercentage))
-            .setTag("isVat", true);
+        const includes = includesVat ?? this.getTag("includesVat", false);
+        if (includes) {
+            const net = this.removeVat(vatPercentage);
+            return this.subtract(net).setTag("isVat", true);
+        }
+        return this.multiply(percentToRate(vatPercentage)).setTag(
+            "isVat",
+            true,
+        );
     };
 }
